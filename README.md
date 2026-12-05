@@ -2,29 +2,33 @@
 
 # Estrato
 
-**Documentação de arquitetura em um HTML autossuficiente.**
+**Architecture documentation in a self-contained HTML file.**
 
-Mapas interativos, jornadas, guia técnico e evidências de código,
-com identidade visual sóbria e sem marca do gerador no documento final.
+Interactive maps, guided journeys, a technical guide, and code-level evidence,
+with a sober visual identity and no generator branding in the final document.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-606e47?style=flat-square)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/node-%E2%89%A520-606e47?style=flat-square)](https://nodejs.org)
-[![Dependências de runtime: 0](https://img.shields.io/badge/depend%C3%AAncias%20de%20runtime-0-606e47?style=flat-square)](package.json)
-[![Offline](https://img.shields.io/badge/offline-sem%20rede%20no%20documento-606e47?style=flat-square)](#a-documentação-entregue)
+[![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-606e47?style=flat-square)](package.json)
+[![Offline](https://img.shields.io/badge/offline-no%20network%20in%20document-606e47?style=flat-square)](#delivered-documentation)
 
 </div>
 
-![Prévia real da documentação do exemplo Acervo](docs/preview.png)
+![Real preview of the Acervo example documentation](docs/preview.png)
 
-<div align="center"><sub>Prévia real do exemplo fictício <b>Acervo</b>, tema <code>paper</code>.</sub></div>
+<div align="center"><sub>Real preview of the fictional <b>Acervo</b> example, <code>paper</code> theme.</sub></div>
 
 ---
 
-## In English
+## Language Note
 
-**Estrato turns a codebase into one self-contained HTML file: interactive architecture maps, guided journeys, a technical guide and code-level evidence, with no generator branding in the final document.**
+**The CLI messages and the generated viewer UI chrome are in Brazilian Portuguese.** Every authored field of the JSON source (titles, summaries, descriptions, chapters, notes) may be written in any language, so the content of a generated document can read entirely in English. The `project.language` field itself is the one exception: this version validates it as `pt-BR` and rejects any other value.
 
-Requires **Node.js 20 or later**. No runtime dependencies, no Graphviz, no remote service, no API key, no frontend build.
+## Getting Started
+
+Requirement: **Node.js 20 or later**. No runtime dependencies, no Graphviz, no remote service, no API key, and no frontend build required.
+
+From this extracted repository:
 
 ```bash
 npm install -g .
@@ -32,182 +36,153 @@ estrato doctor
 estrato build examples/plataforma.json --out demo
 ```
 
-Open `demo/index.html` in a browser. The bundled `Acervo` example is fictional and covers all five map types.
-
-How it works, in four steps:
-
-1. `estrato scan <repo>` inventories the repository **without executing it**, producing a structural draft.
-2. `estrato skill install` drops an agent skill into the workspace so an AI agent can read the code and fill in the draft: journeys, chapters, and evidence.
-3. `estrato validate --repo <repo>` checks structure, geometry, line ranges and SHA-256 hashes of every cited source file.
-4. `estrato build` renders a single offline HTML document plus SVG diagrams, a Markdown guide and a verification receipt.
-
-What it deliberately does not do: it never runs your project, never calls a network service, and never asserts that a claim is semantically true. Evidence references pin *where* and *which version* a statement came from; judging whether the statement follows from the code is a human review step.
-
-Five map types are supported: `architecture`, `workflow`, `sequence`, `dataflow` and `lifecycle`. Three themes ship in the box: `paper`, `limestone` and `graphite`.
-
-**The CLI messages, the viewer chrome and the documentation below are in Brazilian Portuguese.** Every authored field of the JSON source (titles, summaries, descriptions, chapters, notes) may be written in any language, so a generated document can read entirely in English. The `project.language` field itself is the one exception: this version validates it as `pt-BR` and rejects any other value.
-
-Licensed under MIT. The package is **not** published to npm: do not assume `npx @flaviomartil/estrato` resolves.
-
----
-
-## Começar
-
-Requisito: **Node.js 20 ou superior**. Não requer dependências de runtime, Graphviz, serviço remoto, chave de API ou build de frontend.
-
-A partir deste repositório extraído:
-
-```bash
-npm install -g .
-estrato doctor
-estrato build examples/plataforma.json --out demo
-```
-
-Abra `demo/index.html` no navegador. O exemplo Acervo é fictício e contém cinco tipos de mapa. Para rodar sem instalação global:
+Open `demo/index.html` in a browser. The bundled `Acervo` example is fictional and includes all five map types. To run without global installation:
 
 ```bash
 node bin/estrato.mjs build examples/plataforma.json --out demo --force
 ```
 
-O pacote também pode ser instalado pelo arquivo `.tgz` da entrega:
+The package can also be installed from a release `.tgz` tarball:
 
 ```bash
 npm install -g ./flaviomartil-estrato-0.1.0.tgz
 ```
 
-**O pacote não foi publicado no npm.** Não use `npx @flaviomartil/estrato` presumindo que ele exista no registro.
+**The package has not been published to npm.** Do not run `npx @flaviomartil/estrato` assuming it exists in the registry.
 
-## Documentar um repositório real
+## Documenting a Real Repository
 
-![Fluxo em quatro etapas: scan, skill, validate, build](docs/pipeline.png)
+![Four-step workflow: scan, skill, validate, build](docs/pipeline.png)
 
-<div align="center"><sub>O fluxo em quatro etapas. Esquema ilustrativo, não é captura de tela.</sub></div>
+<div align="center"><sub>The four-step workflow. Illustrative diagram, not a screenshot.</sub></div>
 
 ```bash
-# 1. Inventariar sem executar o projeto
-estrato scan /caminho/do/projeto --out .estrato
+# 1. Inventory the codebase without executing the project
+estrato scan /path/to/project --out .estrato
 
-# 2. Instalar a skill no workspace do agente
-estrato skill install --agent codex --project /caminho/do/projeto
+# 2. Install the skill in the agent workspace
+estrato skill install --agent codex --project /path/to/project
 
-# 3. Pedir ao agente a leitura e o preenchimento de .estrato/project.json
-# Veja o prompt logo abaixo.
+# 3. Ask the agent to read the code and fill in .estrato/project.json
+# See the prompt below.
 
-# 4. Conferir estrutura, geometria, linhas e hashes
-estrato validate .estrato/project.json --repo /caminho/do/projeto --json
+# 4. Validate structure, geometry, line ranges, and hashes
+estrato validate .estrato/project.json --repo /path/to/project --json
 
-# 5. Gerar a documentação
-estrato build .estrato/project.json --repo /caminho/do/projeto --out docs/architecture
+# 5. Build the documentation
+estrato build .estrato/project.json --repo /path/to/project --out docs/architecture
 
-# 6. Conferir a integridade do pacote gerado
+# 6. Check the integrity of the generated bundle
 estrato check docs/architecture --json
 ```
 
-Peça ao agente:
+Ask your agent:
 
-> Use a skill Estrato para entender este repositório. Leia o inventário em `.estrato`, siga as jornadas no código e complete `project.json` com mapas, guia técnico e evidências. Separe implementação observada, inferências e propostas. Gere a documentação, inspecione cada vista no navegador e não inclua marca do gerador no resultado. Não execute serviços, migrações ou comandos de produção.
+> Use the Estrato skill to understand this repository. Read the inventory in `.estrato`, follow the journeys in the code, and complete `project.json` with maps, technical guide, and evidence. Separate observed implementation, inferences, and proposals. Generate the documentation, inspect every view in the browser, and do not include generator branding in the output. Do not run services, migrations, or production commands.
 
-A etapa 3 é importante: **o scanner sozinho não explica as regras de negócio**. Ele reconhece arquivos, manifests, blocos Compose simples e candidatos sintáticos de rotas. A interpretação é feita pelo agente ou por uma pessoa revisora. Dependências instaladas não viram serviços automaticamente. As relações `depends_on` representam ordem de inicialização, não tráfego de rede.
+Step 3 matters: **the scanner alone does not explain business rules**. It detects files, manifests, simple Compose blocks, and syntactic route candidates. Interpretation is done by the agent or a human reviewer. Installed dependencies do not automatically become services, and `depends_on` edges represent startup order, not network traffic.
 
-A skill também pode ser instalada com `--agent claude`, `--agent cursor` ou `--agent portable`. Para instalação no diretório pessoal, use `--global` em vez de `--project`. O instalador copia a skill, mas não instala nem autentica agentes de terceiros. O executável `estrato` precisa estar disponível no PATH do agente.
+The skill can also be installed with `--agent claude`, `--agent cursor`, or `--agent portable`. For user-home installation, pass `--global` instead of `--project`. The installer copies the skill, but does not install or authenticate third-party agents. The `estrato` executable must be available in the agent's `PATH`.
 
-## A documentação entregue
+What Estrato deliberately does not do: it never executes your project, never calls a network service, and never claims that a statement is semantically true. Evidence references pin *where* and *which version* a statement came from; judging whether the statement follows from the code is a human review step.
+
+## Delivered Documentation
 
 ```text
 architecture/
-├── index.html           # Atlas completo, funciona offline
-├── architecture.json    # Fonte editável, sem marca do gerador
-├── GUIA.md              # Guia e roteiro dos mapas
-├── EVIDENCIAS.md         # Arquivos, linhas, hashes e trechos opcionais
-├── LEIA-ME.txt           # Instruções para a pessoa leitora
-├── verificacao.json     # Recibo e hashes dos artefatos
-└── diagramas/           # SVG de cada vista
+├── index.html           # Complete atlas, works offline
+├── architecture.json    # Editable source, no generator branding
+├── GUIA.md              # Guide and map walkthrough
+├── EVIDENCIAS.md        # Files, line ranges, hashes, and optional snippets
+├── LEIA-ME.txt          # Reader instructions
+├── verificacao.json     # Verification receipt and artifact hashes
+└── diagramas/           # SVG file for each view
 ```
 
-A interface inclui busca por mapa e componente, leitura guiada, detalhes dos nós, referências, alcance dirigido a montante/jusante, caminho entre dois componentes, zoom, tela cheia, modo tabela e tema alternável. As exportações do navegador incluem SVG, PNG, JSON e Markdown. A impressão reúne mapas, guia, evidências e revisão; salvar como PDF depende da impressão do navegador e não é uma exportação PDF nativa do CLI.
+The viewer includes search by map and component, guided reading, node details, references, directed upstream/downstream reach, shortest path between two components, zoom, fullscreen, table view, and theme switching. Browser exports include SVG, PNG, JSON, and Markdown. Printing bundles maps, guide, evidence, and review notes; saving as PDF relies on browser print rather than a native CLI PDF export.
 
-A navegação e os dados ficam no próprio HTML. Não há CDN, Google Fonts, chamadas de IA, analytics, telemetria ou verificação automática de atualização. As conexões externas são bloqueadas por uma política de conteúdo. Links autorais HTTPS podem abrir outra página por decisão da pessoa leitora.
+Navigation and data live inside the HTML file itself. There is no CDN, no Google Fonts, no AI calls, no analytics, no telemetry, and no automatic update checks. External connections are blocked by a Content Security Policy. Author-provided HTTPS links may open another page when clicked by the reader.
 
-A fonte tipográfica é de sistema. Os temas são **paper**, **limestone** e **graphite**: papel, pedra e carvão, com acentos discretos de oliva e verde.
+The font stack uses system fonts. Built-in themes are **paper**, **limestone**, and **graphite**, with subtle olive and green accents:
 
 ```bash
 estrato build project.json --theme graphite --out docs/architecture --force
 ```
 
-![O mesmo documento no tema graphite](docs/preview-graphite.png)
+![The same document in the graphite theme](docs/preview-graphite.png)
 
-<div align="center"><sub>O mesmo documento no tema <code>graphite</code>.</sub></div>
+<div align="center"><sub>The same document in the <code>graphite</code> theme.</sub></div>
 
-## Tipos de mapa
+## Map Types
 
-![Os cinco tipos de mapa](docs/map-types.png)
+![The five map types](docs/map-types.png)
 
-<div align="center"><sub>Os cinco tipos de mapa. Esquema ilustrativo, não é captura de tela.</sub></div>
+<div align="center"><sub>The five map types. Illustrative diagram, not a screenshot.</sub></div>
 
-| Tipo | Uso |
+| Type | Use |
 |---|---|
-| `architecture` | Componentes, dependências e limites explícitos |
-| `workflow` | Etapas, ramificações e resultados |
-| `sequence` | Participantes, linhas de vida e mensagens em ordem |
-| `dataflow` | Fontes, transformações e destinos de dados |
-| `lifecycle` | Estados, transições e repetição |
+| `architecture` | Components, dependencies, and explicit boundaries |
+| `workflow` | Steps, branches, and outcomes |
+| `sequence` | Participants, lifelines, and ordered messages |
+| `dataflow` | Data sources, transformations, and sinks |
+| `lifecycle` | States, transitions, and loops |
 
-Workflow e dataflow usam o motor de grafos comum, não um interpretador BPMN/UML. Lifecycle usa nós arredondados; sequence tem layout próprio de participantes e mensagens. As relações precisam estar na fonte: o visualizador não inventa topologia para completar uma história.
+`workflow` and `dataflow` share the standard graph layout engine rather than implementing a BPMN/UML interpreter. `lifecycle` uses rounded nodes, while `sequence` uses a dedicated participant-and-message layout. Relationships must be explicitly declared in the source: the viewer never invents topology to complete a story.
 
-## Comandos
+## Commands
 
-| Comando | Responsabilidade |
+| Command | Responsibility |
 |---|---|
-| `init [arquivo]` | Cria um projeto mínimo, marcado como rascunho |
-| `scan <pasta>` | Cria inventário, roteiro de leitura e rascunho estrutural |
-| `validate <arquivo>` | Confere estrutura e layout; com `--repo`, verifica arquivos, linhas e hashes |
-| `build <arquivo>` | Gera o atlas completo em uma pasta dedicada |
-| `render <arquivo>` | Alias de `build` |
-| `check <pasta>` | Confere os hashes dos artefatos contra o recibo |
-| `import <arquivo>` | Converte o subconjunto de arquitetura v1 do formato de referência |
-| `diff <antes> <depois>` | Compara os documentos por IDs e campos, com recibo JSON |
-| `dev <arquivo>` | Prévia local com atualização e preservação da última versão válida |
-| `serve <index.html>` | Serve somente o HTML selecionado em loopback |
-| `skill print` | Mostra as instruções da skill |
-| `skill install` | Instala a skill no destino escolhido |
-| `doctor` | Verifica Node e arquivos essenciais do pacote |
+| `init [file]` | Create a minimal project marked as a draft |
+| `scan <dir>` | Create an inventory, reading guide, and structural draft |
+| `validate <file>` | Check structure and layout; with `--repo`, verify files, lines, and hashes |
+| `build <file>` | Render the full atlas into a dedicated directory |
+| `render <file>` | Alias for `build` |
+| `check <dir>` | Verify artifact hashes against the receipt |
+| `import <file>` | Convert the supported v1 architecture subset from the reference format |
+| `diff <before> <after>` | Compare documents by IDs and fields with a JSON receipt |
+| `dev <file>` | Local live preview preserving the last valid build |
+| `serve <index.html>` | Serve only the selected HTML file on loopback |
+| `skill print` | Print the skill instructions |
+| `skill install` | Install the skill to the chosen target |
+| `doctor` | Check Node version and core package files |
 
-Execute `estrato --help` para a sintaxe completa. `--json` retorna recibos estruturados; falhas terminam com código 2. `--strict` trata avisos como falhas. `--force` atualiza somente uma saída gerenciada ou o arquivo explicitamente selecionado; não permite apagar uma pasta arbitrária não vazia.
+Run `estrato --help` for full CLI usage. `--json` outputs structured receipts; failures exit with code `2`. `--strict` treats warnings as failures. `--force` updates only a managed output directory or the explicitly selected file; it will not wipe an arbitrary non-empty directory.
 
-## Prévia e atualização
+## Preview and Diff
 
 ```bash
 estrato dev project.json --port 4173
 estrato diff before.json after.json --out delta.json
 ```
 
-A prévia escuta em `127.0.0.1`, não na rede local. JSON incompleto ou inválido mantém o último documento válido e mostra o erro. O servidor não expõe o repositório, não oferece uploads e não modifica a aplicação. `Ctrl+C` encerra o processo. Mudanças no JSON disparam a atualização; mudanças apenas nos arquivos usados como evidência exigem nova validação ou novo salvamento do JSON.
+The preview server binds to `127.0.0.1`, not the local network. Incomplete or invalid JSON keeps the last valid render and displays the error. The server never exposes the repository, accepts uploads, or modifies the application. Press `Ctrl+C` to stop. Saving changes to the JSON triggers a reload; changes only in referenced source files require re-validating or saving the JSON again.
 
-O diff compara **documentos**, não execução nem impacto real no software. As diferenças são estruturadas em JSON; não há visualização gráfica before/after nesta versão.
+`diff` compares **documents**, not runtime execution or real software impact. Differences are emitted as structured JSON; there is no graphical before/after view in this version.
 
-## Fonte editável e evidências
+## Editable Source and Evidence
 
-O contrato detalhado está em [project-format.md](skills/estrato/references/project-format.md); o schema está em [project.schema.json](schemas/project.schema.json).
+The detailed contract is documented in [project-format.md](skills/estrato/references/project-format.md), and the schema is in [project.schema.json](schemas/project.schema.json).
 
-Uma referência contém caminho relativo, intervalo inclusivo de linhas e, opcionalmente, SHA-256 do arquivo completo. `--repo` resolve o caminho real, impede escape por `..` ou symlink, confere o intervalo e detecta arquivo alterado. Sem `--repo`, apenas a estrutura das referências é conferida. Sem hash, a identidade da versão não está fixada.
+A reference specifies a relative file path, an inclusive line range, and optionally the SHA-256 hash of the full file. Passing `--repo` resolves the real path, blocks `..` or symlink escapes, checks the line range, and detects modified files. Without `--repo`, only reference structure is checked. Without a hash, the file version is not pinned.
 
-Trechos de código são opcionais e autorais. O scanner não os inclui automaticamente. O verificador não determina se uma afirmação é semanticamente verdadeira nem se o trecho autoral representa fielmente o arquivo. Revise o conteúdo e os segredos antes de distribuir.
+Code snippets are optional and authored manually; the scanner does not include them automatically. The validator does not judge whether a claim is semantically true or whether an authored snippet faithfully represents the file. Review content and secrets before sharing.
 
-O layout usa camadas determinísticas, condensação de ciclos e rotas ortogonais que evitam os retângulos dos nós. Sobreposições de componentes e rotas por dentro de componentes bloqueiam a geração. Congestionamento de rótulos gera aviso. A qualidade visual continua exigindo inspeção: não se promete ausência de toda ambiguidade de cruzamentos, equivalência a um editor profissional ou ótima disposição global.
+The layout engine uses deterministic layering, cycle condensation, and orthogonal routing that avoids node rectangles. Overlapping components or edges crossing through components block generation, while label congestion raises warnings. Visual quality still requires inspection: zero crossing ambiguity, parity with manual diagram editors, and globally optimal placement are not guaranteed.
 
-## Importação de formato externo
+## Importing an External Format
 
 ```bash
-estrato import arquivo.architecture.json --out project.json
+estrato import file.architecture.json --out project.json
 estrato validate project.json --json
 estrato build project.json --out docs/architecture
 ```
 
-A importação aceita `diagram_type: architecture`, `schema_version: 1`: componentes, relações, algumas posições, grupos, cartões e referências de origem. Campos não suportados são reportados. Rotas originais, presets, marcas, grade, animações, validação e receipts do formato de origem não são preservados. Importar outros tipos falha explicitamente; não há conversão silenciosa.
+Import accepts `diagram_type: architecture`, `schema_version: 1`: components, relationships, some positions, groups, cards, and source references. Unsupported fields are reported. Original routes, presets, branding, grids, animations, validation data, and receipts from the source format are not preserved. Importing other diagram types fails explicitly without silent conversion.
 
-Não estão implementados nesta versão: WebM, share cards, edição WYSIWYG, parser Mermaid, linguagem natural sem agente externo, análise semântica autônoma, upload hospedado e equivalência completa das interações do formato de origem.
+Not implemented in this version: WebM exports, share cards, WYSIWYG editing, a Mermaid parser, natural-language generation without an external agent, autonomous semantic analysis, hosted uploads, or full interaction parity with the source format.
 
-## Desenvolvimento e verificação
+## Development and Verification
 
 ```bash
 npm run check
@@ -216,10 +191,10 @@ npm run demo
 npm pack
 ```
 
-Os testes de Node não precisam instalar dependências. Cobrem validação, evidências, segurança de caminhos, layout, ciclos, XSS, exportação HTML, integridade do pacote, importação, diff, scanner, CLI e prévia last-good. O roteiro reproduzível de teste do navegador está em `scripts/qa_browser.py` e requer Python + Playwright + Chromium, apenas para desenvolvimento.
+The Node test suite requires no external dependencies and covers validation, evidence checks, path security, layout, cycles, XSS protection, HTML export, package integrity, import, diff, scanner, CLI, and last-good preview. A reproducible browser QA script lives at `scripts/qa_browser.py` and requires Python + Playwright + Chromium for development only.
 
-O workflow de CI está preparado para Linux, Windows e macOS em Node 20/22. A presença do workflow não significa que ele já tenha rodado no GitHub. Consulte [VALIDACAO.md](docs/VALIDACAO.md) para os testes efetivamente executados na entrega.
+The CI workflow is configured for Linux, Windows, and macOS on Node 20/22. Having the workflow file does not imply it has already run on GitHub. See [VALIDACAO.md](docs/VALIDACAO.md) for the checks actually executed at release time.
 
-## Licença
+## License
 
-MIT. Consulte [LICENSE](LICENSE) e [NOTICE.md](NOTICE.md).
+MIT. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
